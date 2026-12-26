@@ -1,366 +1,205 @@
+# Personal Expense Tracker & Budget Analyzer
 
+## Project Overview
 
-\# Personal Expense Tracker \& Budget Analyzer
+Personal Expense Tracker & Budget Analyzer is a Python-based web application developed to help users manage their personal finances efficiently.
 
+The application allows users to record income and expenses, set monthly budgets, monitor spending patterns, analyse savings, and generate financial reports. It provides an interactive dashboard that presents financial summaries, category-wise expenses, and budget utilisation.
 
+## Features
 
-\## Project Overview
+### 1. Dashboard
+- Displays total monthly income and expenses.
+- Calculates net savings and savings rate.
+- Visualises financial data through interactive charts.
+- Displays recent transactions.
+- Monitors monthly budget utilisation.
 
+### 2. Transaction Management
+- Add income and expense transactions.
+- View transaction history.
+- Edit existing transactions.
+- Delete transactions.
+- Organise transactions by category.
 
+### 3. Budget Management
+- Set monthly budgets for expense categories.
+- Update and delete existing budgets.
+- Compare actual expenses with planned budgets.
+- Identify categories exceeding their budget limits.
+- Monitor remaining budget amounts.
 
-Personal Expense Tracker \& Budget Analyzer is a Python-based web application designed to help users manage their personal finances.
+### 4. Expense Analysis
+- Calculate monthly income and expenses.
+- Analyse savings and savings percentage.
+- Generate category-wise expense summaries.
+- Compare income and expenses over a six-month period.
 
+### 5. Reports
+- Preview monthly transaction records.
+- Export transaction details in CSV format.
+- Generate Excel reports.
+- View monthly financial summaries.
+- Export category-wise expense and budget details.
 
-
-The application allows users to record income and expenses, create monthly budgets, analyse spending patterns and generate financial reports.
-
-
-
-It provides an interactive dashboard that displays financial summaries, category-wise expenses, savings and budget utilisation.
-
-
-
-\## Features
-
-
-
-\### 1. Dashboard
-
-\- View total monthly income.
-
-\- View total monthly expenses.
-
-\- Calculate savings and savings rate.
-
-\- Visualise financial information through charts.
-
-\- View recent transactions.
-
-\- Monitor budget utilisation.
-
-
-
-\### 2. Transaction Management
-
-\- Add income and expense records.
-
-\- View transaction history.
-
-\- Edit existing transactions.
-
-\- Delete transactions.
-
-\- Categorise transactions.
-
-
-
-\### 3. Budget Management
-
-\- Set monthly category-wise budgets.
-
-\- Update existing budgets.
-
-\- View actual expenses against planned budgets.
-
-\- Identify overspending.
-
-\- Monitor remaining budget.
-
-
-
-\### 4. Expense Analysis
-
-\- Calculate monthly income and expenses.
-
-\- Analyse savings.
-
-\- Generate category-wise expense summaries.
-
-\- Compare income and expenses over six months.
-
-
-
-\### 5. Reports
-
-\- Preview monthly transactions.
-
-\- Download transaction details as CSV.
-
-\- Generate Excel reports.
-
-\- View monthly financial summaries.
-
-\- Export budget and category-wise spending details.
-
-
-
-\## Technologies Used
-
-
+## Technologies Used
 
 | Technology | Purpose |
-
 |---|---|
-
 | Python | Application development |
-
-| Streamlit | Web interface |
-
+| Streamlit | Web application interface |
 | MySQL | Database management |
-
-| Pandas | Data processing |
-
-| Plotly | Data visualisation |
-
-| MySQL Connector | Python-MySQL connectivity |
-
+| Pandas | Data processing and analysis |
+| Plotly | Interactive data visualisation |
+| MySQL Connector | Python–MySQL connectivity |
 | OpenPyXL | Excel report generation |
 
+## Project Structure
 
-
-\## Project Structure
-
-
-
-Personal\_Expense\_Tracker/
-
+```text
+Personal_Expense_Tracker/
 │
-
 ├── app.py
-
 ├── database.py
-
 ├── expense.py
-
 ├── budget.py
-
 ├── analysis.py
-
 ├── reports.py
-
 │
-
 ├── database.sql
-
 ├── requirements.txt
-
-├── .env
-
+├── README.md
+├── .env.example
 ├── .gitignore
-
 │
-
-├── test\_connection.py
-
-├── test\_transactions.py
-
-├── test\_crud.py
-
-├── test\_budget.py
-
-├── test\_analysis.py
-
-├── test\_reports.py
-
+├── test_connection.py
+├── test_transactions.py
+├── test_crud.py
+├── test_budget.py
+├── test_analysis.py
+├── test_reports.py
 │
-
 └── screenshots/
+```
 
+## Database Structure
 
+The application uses MySQL with the following three tables:
 
-\## Database Structure
+| Table | Description |
+|---|---|
+| categories | Stores income and expense categories. |
+| transactions | Stores income and expense transaction records. |
+| budgets | Stores monthly category-wise budget details. |
 
+## Installation and Setup
 
+### Prerequisites
 
-The application uses MySQL with three primary tables:
+- Python
+- MySQL Server
+- MySQL Workbench (optional)
+- Git
+- pip
 
+### 1. Clone the Repository
 
+```bash
+git clone https://github.com/<your-username>/personal-expense-tracker-budget-analyzer.git
+```
 
-1\. categories – Stores income and expense categories.
+Navigate to the project directory:
 
-2\. transactions – Stores financial transactions.
+```bash
+cd personal-expense-tracker-budget-analyzer
+```
 
-3\. budgets – Stores monthly category-wise budgets.
+### 2. Create a Virtual Environment
 
-
-
-\## Installation and Setup
-
-
-
-\### Prerequisites
-
-
-
-\- Python
-
-\- MySQL Server
-
-\- MySQL Workbench (optional)
-
-\- pip
-
-
-
-\### 1. Clone the repository
-
-
-
-git clone <your-github-repository-url>
-
-
-
-cd Personal\_Expense\_Tracker
-
-
-
-\### 2. Create a virtual environment
-
-
-
+```bash
 py -m venv .venv
+```
 
+### 3. Activate the Virtual Environment
 
+For Windows PowerShell:
 
-\### 3. Activate the environment
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
+### 4. Install Dependencies
 
-
-Windows PowerShell:
-
-
-
-.\\.venv\\Scripts\\Activate.ps1
-
-
-
-\### 4. Install dependencies
-
-
-
+```bash
 pip install -r requirements.txt
+```
 
+### 5. Configure Environment Variables
 
+Create a `.env` file in the project directory and add the following database configuration:
 
-\### 5. Configure environment variables
+```ini
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=personal_expense_tracker
+DB_PORT=3306
+```
 
+Replace `your_mysql_password` with your MySQL root password.
 
+### 6. Create the Database
 
-Create a .env file in the project directory.
+Open the `database.sql` file in MySQL Workbench and execute the script.
 
+This creates the project database, required tables, and default income and expense categories.
 
+### 7. Run the Application
 
-Add the following:
+Start the Streamlit application:
 
-
-
-DB\_HOST=localhost
-
-DB\_USER=root
-
-DB\_PASSWORD=your\_mysql\_password
-
-DB\_NAME=personal\_expense\_tracker
-
-DB\_PORT=3306
-
-
-
-Replace the password with your own MySQL password.
-
-
-
-\### 6. Create the database
-
-
-
-Open database.sql in MySQL Workbench and execute the script.
-
-
-
-This creates the database, tables and default categories.
-
-
-
-\### 7. Run the application
-
-
-
+```bash
 streamlit run app.py
+```
 
+Open the application in your browser:
 
-
-The application will open in your browser at:
-
-
-
+```text
 http://localhost:8501
+```
 
+## Testing
 
+The project includes individual test files to verify the functionality of different modules.
 
-\## Testing
+| Test File | Functionality Tested |
+|---|---|
+| test_connection.py | Database connectivity |
+| test_transactions.py | Transaction insertion and retrieval |
+| test_crud.py | Create, Read, Update and Delete operations |
+| test_budget.py | Budget creation and retrieval |
+| test_analysis.py | Financial calculations and expense analysis |
+| test_reports.py | CSV and Excel report generation |
 
+Run the tests from the project directory using Python.
 
+## Security
 
-The project includes separate test files for:
+- Database credentials are stored in environment variables.
+- The `.env` file is excluded from version control.
+- SQL queries use parameterised statements.
+- Input validation is applied to transaction and budget amounts.
+- Git ignores sensitive configuration files and virtual environment folders.
 
+## Future Enhancements
 
+- User authentication and profile management.
+- Recurring transaction management.
+- PDF financial report generation.
+- Automated budget notifications.
+- Expense forecasting and predictive analysis.
+- Cloud deployment.
 
-\- Database connectivity
+## Conclusion
 
-\- Transaction operations
-
-\- CRUD functionality
-
-\- Budget management
-
-\- Expense analysis
-
-\- Report generation
-
-
-
-Run the tests using Python from the project directory.
-
-
-
-\## Security
-
-
-
-\- Database credentials are maintained in environment variables.
-
-\- The .env file is excluded from Git.
-
-\- SQL operations use parameterised queries.
-
-\- Input validation is applied to financial amounts.
-
-
-
-\## Future Enhancements
-
-
-
-\- User authentication and profile management.
-
-\- Recurring transactions.
-
-\- PDF financial reports.
-
-\- Automated budget notifications.
-
-\- Expense forecasting.
-
-\- Cloud deployment.
-
-
-
-\## Conclusion
-
-
-
-The Personal Expense Tracker \& Budget Analyzer provides a simple way to manage personal finances through transaction management, budget monitoring, expense analysis and financial reporting.
-
-
-
+Personal Expense Tracker & Budget Analyzer provides a convenient approach to personal financial management. By combining transaction management, monthly budgeting, expense analysis, interactive visualisation, and report generation, the application helps users understand their spending patterns and manage their finances more effectively.
